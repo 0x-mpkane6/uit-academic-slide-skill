@@ -12,7 +12,6 @@
     {
       "type": "title",
       "title": "Tái hiện và mở rộng phương pháp phát hiện tấn công mạng trong môi trường IoT bằng học máy và mô hình ngôn ngữ lớn",
-      "subtitle": "Think Fast: kết hợp phát hiện bất thường và suy luận ngôn ngữ trên thiết bị biên",
       "meta": ["TP. Hồ Chí Minh, năm 2026"],
       "notes": "Chào hội đồng, nhóm trình bày trong khoảng 12 phút."
     },
@@ -29,17 +28,10 @@
       ]
     },
     {
-      "type": "section",
-      "header": "Background",
-      "number": "01",
-      "title": "Đặt vấn đề",
-      "subtitle": "Vì sao cần suy luận ngay tại gateway?"
-    },
-    {
       "type": "bullets",
       "header": "Background",
-      "title": "Giới hạn của IDS truyền thống",
-      "lead": "Các mô hình phát hiện xâm nhập hiện nay trả về nhãn, nhưng thiếu ngữ cảnh để người vận hành ra quyết định.",
+      "title": "Đặt vấn đề: Giới hạn của IDS truyền thống",
+      "lead": "Vì sao cần suy luận ngay tại gateway? Các mô hình phát hiện xâm nhập hiện nay trả về nhãn, nhưng thiếu ngữ cảnh để người vận hành ra quyết định.",
       "bullets": [
         { "lead": "Chỉ có nhãn:", "text": "“DDoS”, “Port Scan” không giải thích nguyên nhân hay mức độ ưu tiên." },
         { "lead": "Phụ thuộc cloud:", "text": "Đẩy toàn bộ luồng dữ liệu lên cloud làm tăng độ trễ và rò rỉ dữ liệu." },

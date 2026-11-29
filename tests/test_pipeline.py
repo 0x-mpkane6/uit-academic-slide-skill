@@ -143,11 +143,11 @@ class ExampleDeckTest(unittest.TestCase):
         flat = cover.replace("\n", " ")
         slide = self.spec.slides[0]
         self.assertIn(slide["title"], flat)
-        self.assertIn(slide["subtitle"], flat)
         self.assertIn(self.spec.meta["school"]["line1"], flat)
         self.assertIn(self.spec.meta["school"]["line2"], flat)
         self.assertIn(self.spec.meta["course"], flat)
-        # minimal cover: no group, instructor or author block
+        # minimal cover: no subtitle, no group, instructor or author block
+        self.assertNotIn("Think Fast", cover)
         self.assertNotIn("Nhóm", cover)
         self.assertNotIn("Giảng viên", cover)
         self.assertNotIn("24520616", cover)

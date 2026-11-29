@@ -16,37 +16,24 @@ falls back to the slide title when absent — not drawn on the cover).
 {
   "type": "title",
   "title": "Tái hiện và mở rộng phương pháp phát hiện tấn công mạng trong môi trường IoT",
-  "subtitle": "Think Fast: phát hiện bất thường và suy luận ngôn ngữ trên thiết bị biên",
   "meta": ["TP. Hồ Chí Minh, năm 2026"],
   "notes": "Nhóm 5 – Lớp NT204.R11: Hùng, Long, Khang. GVHD: ThS. Đỗ Hoàng Hiển."
 }
 ```
 
 - `title`: tên đồ án, ≤ 18 words. Long titles re-fit down to 20pt instead of overflowing.
-- `subtitle`: one line, plain black. Optional.
 - `course`: falls back to `meta.course` (mã môn – tên môn).
 - `meta`: 1–4 trailing lines (địa danh + thời gian).
 - School name, campus photo and the frosted panel are automatic; every run on
   the cover is black on the translucent white layer.
-- Minimal by design: no group, no authors, no GVHD, no faculty line. Put those
-  in `notes` and say them out loud.
+- Minimal by design: only school, title, course and date — no subtitle, no
+  group, no authors, no GVHD, no faculty line. Put those in `notes` and say
+  them out loud.
 - No page number, no header tag, no bottom bar on the cover.
 
 ---
 
-## 2. `section` — divider
-
-```json
-{ "type": "section", "header": "Background", "number": "01", "title": "Đặt vấn đề",
-  "subtitle": "Vì sao cần suy luận ngay tại gateway?" }
-```
-
-Big blue number (≤ 84pt) + blue bold title + optional black subtitle, all left
-aligned over a short rule. Use 3–5 of these in a 12–15 minute talk, no more.
-
----
-
-## 3. `agenda` — table of contents
+## 2. `agenda` — table of contents
 
 ```json
 { "type": "agenda", "header": "Outline", "title": "Nội dung báo cáo",
@@ -63,7 +50,7 @@ optional; keep it ≤ 12 words.
 
 ---
 
-## 4. `bullets` — the workhorse
+## 3. `bullets` — the workhorse
 
 ```json
 { "type": "bullets", "header": "Background",
@@ -88,7 +75,7 @@ overflows, the audit fails and the answer is "cut a bullet".
 
 ---
 
-## 5. `two_column` — comparison / pros-cons
+## 4. `two_column` — comparison / pros-cons
 
 ```json
 { "type": "two_column", "title": "Hạn chế và hướng phát triển",
@@ -103,7 +90,7 @@ Each side may instead use `"text": "..."` for one paragraph (no bullets).
 
 ---
 
-## 6. `figure` — image + commentary
+## 5. `figure` — image + commentary
 
 ```json
 { "type": "figure", "header": "Proposed Architecture", "title": "Kiến trúc tổng thể",
@@ -124,7 +111,7 @@ the figure does not already say.
 
 ---
 
-## 7. `image_full` — one big picture
+## 6. `image_full` — one big picture
 
 ```json
 { "type": "image_full", "title": "Ma trận nhầm lẫn của 6 mô hình",
@@ -137,7 +124,7 @@ system. Do not put prose next to a dense figure.
 
 ---
 
-## 8. `table` — results
+## 7. `table` — results
 
 ```json
 { "type": "table", "header": "Experimental Results", "title": "Kết quả trên tập kiểm thử IoTID20",
@@ -155,7 +142,7 @@ system. Do not put prose next to a dense figure.
 
 ---
 
-## 9. `stats` — 2–4 KPI cards
+## 8. `stats` — 2–4 KPI cards
 
 ```json
 { "type": "stats", "header": "Experimental Results", "title": "Kết quả nổi bật",
@@ -172,7 +159,7 @@ Maximum 4 cards.
 
 ---
 
-## 10. `quote` — one sentence that matters
+## 9. `quote` — one sentence that matters
 
 ```json
 { "type": "quote", "header": "Takeaway",
@@ -185,7 +172,7 @@ black text, grey signature.
 
 ---
 
-## 11. `thanks` — closing
+## 10. `thanks` — closing
 
 ```json
 { "type": "thanks", "header": "Q&A", "title": "Xin cảm ơn Quý Thầy Cô",
@@ -200,10 +187,13 @@ Always the last slide; it carries the dark bar and a page number like any other.
 ## Ordering template for a đồ án bảo vệ
 
 ```
-title → agenda → section 01 → bullets ×2 (vấn đề) → section 02 →
-figure (kiến trúc) → bullets (pipeline) → section 03 → table (kết quả) →
-stats (điểm nhấn) → image_full (demo/screenshot) → section 04 →
-two_column (hạn chế / hướng phát triển) → quote (optional) → thanks
+title → agenda → bullets (vấn đề) → figure (kiến trúc) →
+table (kết quả) → stats (điểm nhấn) → two_column (hạn chế / hướng phát triển) →
+quote (optional) → thanks
 ```
 
-That is 14–16 slides ≈ 13 minutes at ~50s per content slide.
+There are no standalone section-divider slides: each part of the talk starts
+with a normal content slide whose title is the section topic and whose content
+sits right below it.
+
+That is 9–13 slides ≈ 12 minutes at ~50s per content slide.

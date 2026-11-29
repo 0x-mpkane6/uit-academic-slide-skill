@@ -51,20 +51,18 @@ Same rules, smaller type: title 26pt, body 19pt, table 14pt, page number 10pt.
 | --- | --- | --- | --- |
 | Slide title | 28 bold | 26 bold | 21 / 19 |
 | Header tag (English) | 17 bold | 17 bold | — |
-| Body bullet | 20 | 19 | 14 / 13 |
-| Second-level bullet | 17 | 16 | 14 / 13 |
-| Two-column heading | 17 bold | 16 bold | — |
-| Table body | 17 | 14 | 11 / 10 |
+| Body bullet | 22 | 20 | 16 / 14 |
+| Second-level bullet | 19 | 18 | 16 / 14 |
+| Two-column heading | 18 bold | 17 bold | — |
+| Table body | 18 | 15 | 12 / 11 |
 | Caption / note | 12 | 11 | 10 |
 | Bar text (course) | 12 white | 12 white | 10 |
 | Page number | 11 white | 10 white | 10 (nothing smaller exists) |
 | Cover school line 1 | 22 bold | 20 bold | 12 |
 | Cover school line 2 | 16 | 15 | 11 |
 | Cover title | 30 bold | 26 bold | fits down to 20 |
-| Cover subtitle | 16 | 15 | 12 |
 | Cover course | 16 bold | 14 bold | 11 |
 | Cover meta | 13 | 12 | 10 |
-| Section number | ≤ 84 bold | ≤ 84 bold | — |
 
 Line spacing: 1.0 for titles, 1.05 for bullets, 1.15 for quotes.
 Bullet indent 0.24 in (level 1), 0.58 in (level 2); bullet glyphs `•` and `–`.
@@ -88,16 +86,15 @@ blue, nothing else):
 2. school line 2 — 16 regular (default
    `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM`)
 3. report title — 30 bold (26 on 4:3), largest size that fits the canvas
-4. subtitle — 16 regular, optional
-5. course — 16 bold (`meta.course`, mã môn – tên môn)
-6. meta lines — 13 (địa danh, năm), optional
+4. course — 16 bold (`meta.course`, mã môn – tên môn)
+5. meta lines — 13 (địa danh, năm), optional
 
 Every line is user data from the spec and absent fields are simply not drawn.
 The whole stack is measured and re-fitted (size factor 1.0 → 0.58) so a long
 Vietnamese title can never overflow the canvas.
 
-The cover shows no group, no authors, no GVHD and no faculty — minimal by
-request; contributor details belong in the speaker notes.
+The cover shows no subtitle, no group, no authors, no GVHD and no faculty —
+minimal by request; contributor details belong in the speaker notes.
 
 No page number, no header tag, no bottom bar on the cover.
 
@@ -123,7 +120,8 @@ full content column (never a shrink-wrapped table), unless `col_widths` is given
 - The orange English tag and the UIT logo sit on the same horizontal band above
   the title; the dark bar closes every content slide.
 - The cover and the thanks slide are the only centred layouts.
-- Section dividers are the only slides with a number larger than the title.
+- There are no section-divider pages: a new part of the talk starts as a normal
+  content slide — the section name is the slide title, content right below it.
 - No slide is filled more than ~70% of the body area; if it is, split it.
 - Empty space is a design element here — a white slide with three strong bullets
   reads better on a projector than a dense one.

@@ -105,7 +105,7 @@ class ScaleTest(unittest.TestCase):
 
     def test_scaled_is_a_copy(self):
         theme.scaled(theme.WIDE, 1.2)
-        self.assertEqual(theme.WIDE.body_size, 20)
+        self.assertEqual(theme.WIDE.body_size, 22)
 
 
 class CoverDefaultTest(unittest.TestCase):

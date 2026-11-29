@@ -23,7 +23,7 @@ and machine-checkable.
 | Font | `Arial` for every run, including tables and page numbers |
 | Slide title | Arial **bold**, `#236BB6`, 28pt (16:9) / 26pt (4:3), left, one line preferred |
 | Header tag | short English name of the section, Arial **bold** `#D86A1C`, 17pt, above the title |
-| Body text | Arial regular, **black** `#000000`, 20pt (16:9) / 19pt (4:3) |
+| Body text | Arial regular, **black** `#000000`, 22pt (16:9) / 20pt (4:3) |
 | Secondary text | captions / notes `#595959`, 10–12pt |
 | Accent | full-width `#236BB6` rule under the title (built in) |
 | Logo | UIT logo top-right on every content slide, height 0.58in |
@@ -88,7 +88,7 @@ wrong in the preview is worse than a deck that fails loudly.
 ## Hard rules for content
 
 - **One idea per slide.** If the title needs a comma, it is two slides.
-- **≤ 6 bullets/slide, ≤ 14 words/bullet.** Body text 20pt means ~48 characters per
+- **≤ 6 bullets/slide, ≤ 14 words/bullet.** Body text 22pt means ~44 characters per
   line on 16:9; anything longer wraps into a paragraph and looks like a document.
 - **Titles are claims, not labels.** "Random Forest đạt F1 0,982 với độ trễ 3,1 ms"
   beats "Kết quả". Keep the claim ≤ 8 words.
@@ -122,7 +122,7 @@ optionally `pywin32` (PowerPoint rendering on Windows).
 
 | Symptom (from audit or preview) | Fix |
 | --- | --- |
-| `overflow` on a bullets slide | cut a bullet or shorten to ≤ 14 words; the builder already shrank to 14pt minimum |
+| `overflow` on a bullets slide | cut a bullet or shorten to ≤ 14 words; the builder already shrank to 16pt minimum |
 | `title-color` / `title-bold` | a slide drew its own title box; use a `title` field on the slide instead |
 | `font` finding | text came from a pasted shape or a table cell; rebuild the slide from the spec |
 | table taller than the body | drop columns, or split into two slides |
@@ -132,9 +132,12 @@ optionally `pywin32` (PowerPoint rendering on Windows).
 
 ## Boundaries
 
-- The cover is the campus photo + one frosted panel: school name, report title and
-  course only, all black text. No group, no authors, no GVHD, no faculty line —
-  minimal by design; those details live in the notes.
+- The cover is the campus photo + one frosted panel: school name, report title,
+  course and the date line, all black text. No subtitle, no group, no authors,
+  no GVHD, no faculty line — minimal by design; those details live in the notes.
+- No standalone section-divider slides: each part of the talk starts as a normal
+  content slide whose title is the section topic and whose content sits right
+  below it.
 - Every content slide carries the chrome from `content.pptx`: orange English tag
   top-left (`header` field, falls back to the slide title), UIT logo top-right,
   full-width blue rule, dark bar at the bottom with `meta.course` (mã môn – tên
@@ -157,7 +160,7 @@ optionally `pywin32` (PowerPoint rendering on Windows).
 SKILL.md                  this file
 assets/logos/             uit-logo.png (+ prepare_logos.py provenance)
 assets/background/        uit.webp — cover photo, crop-filled full-bleed
-examples/example_deck.json  10-slide reference deck, copy the shapes from here
+examples/example_deck.json  9-slide reference deck, copy the shapes from here
 references/               style-spec, slide-patterns, deck-schema, content-rules
 scripts/                  build_deck, extract_source, audit_deck, render_preview
 scripts/uitslides/        theme, measure, ooxml, spec, builder, extract, audit

@@ -342,16 +342,15 @@ class DeckBuilder:
         """Cover: the UIT campus photo full-bleed, one frosted panel on top.
 
         The panel carries only what the user asked for: school name, report
-        title and course. No group, no authors, no lab branding. All text is
-        black on the translucent white layer so it stays readable over any
-        photo.
+        title, course and the date line. No subtitle, no group, no authors,
+        no lab branding. All text is black on the translucent white layer so
+        it stays readable over any photo.
         """
         geo = self.geo
         school = self.spec.meta.get("school") or {}
         line1 = school.get("line1") or theme.DEFAULT_SCHOOL_LINE_1
         line2 = school.get("line2") or theme.DEFAULT_SCHOOL_LINE_2
         title = data.get("title", "")
-        subtitle = data.get("subtitle")
         course = self._cover_field(data, "course")
 
         background = self.spec.background()
@@ -367,7 +366,6 @@ class DeckBuilder:
             s1 = max(12, int(theme.COVER_SCHOOL1_SIZE * factor))
             s2 = max(11, int(theme.COVER_SCHOOL2_SIZE * factor))
             t_size = max(20, int((theme.COVER_TITLE_SIZE if wide else theme.COVER_TITLE_SIZE - 4) * factor))
-            sub_size = max(12, int(theme.COVER_SUB_SIZE * factor))
             course_size = max(11, int((theme.COVER_COURSE_SIZE if wide else theme.COVER_COURSE_SIZE - 2) * factor))
             meta_size = max(10, int(theme.COVER_META_SIZE * factor))
 
@@ -383,7 +381,6 @@ class DeckBuilder:
             add(0.00, wrap_text(line1, inner_w, s1, bold=True), s1, 1.0, True)
             add(0.06, wrap_text(line2, inner_w, s2) if line2 else [], s2, 1.0, False)
             add(0.26, wrap_text(title, inner_w, t_size, bold=True), t_size, 1.06, True)
-            add(0.14, wrap_text(subtitle, inner_w, sub_size) if subtitle else [], sub_size, 1.0, False)
             add(0.30, wrap_text(str(course), inner_w, course_size, bold=True) if course else [], course_size, 1.05, True)
             meta_lines = [wrap_text(str(m), inner_w, meta_size) for m in (data.get("meta") or [])]
             meta_flat = [line for lines in meta_lines for line in lines]
@@ -426,50 +423,6 @@ class DeckBuilder:
                 if line.strip():
                     self._run(p, line, size, bold=bold, color=theme.C_TEXT)
             cursor += len(lines) * line_height_in(size, spacing)
-
-    def _slide_section(self, slide, data, index, total):
-        geo = self.geo
-        number = str(data.get("number") or "").strip()
-        title = data.get("title", "")
-        subtitle = data.get("subtitle")
-
-        number_size = min(84, int(geo.title_size * 3.0))
-        title_size = min(40, int(geo.title_size * 1.4))
-        title_lines = wrap_text(title, geo.content_w * 0.92, title_size, bold=True)
-        title_h = len(title_lines) * line_height_in(title_size)
-        sub_size = geo.sub_size
-        sub_lines = wrap_text(subtitle, geo.content_w * 0.9, sub_size) if subtitle else []
-        sub_h = len(sub_lines) * line_height_in(sub_size)
-
-        number_h = line_height_in(number_size) if number else 0.0
-        total_h = 0.05 + 0.22 + number_h + 0.06 + title_h
-        if subtitle:
-            total_h += 0.20 + sub_h
-        cursor = max(geo.body_top, (geo.height - total_h) / 2)
-
-        self._rule(slide, geo.margin_x, cursor, 1.5)
-        cursor += 0.05 + 0.22
-
-        if number:
-            tf = self._textbox(slide, geo.margin_x, cursor, geo.content_w, number_h + 0.05)
-            p = tf.paragraphs[0]
-            p.line_spacing = 1.0
-            self._run(p, number, number_size, bold=True, color=theme.C_TITLE)
-            cursor += number_h + 0.06
-
-        tf = self._textbox(slide, geo.margin_x, cursor, geo.content_w * 0.92, title_h + 0.06,
-                           name="UIT.Title")
-        p = tf.paragraphs[0]
-        p.line_spacing = 1.0
-        self._run(p, title, title_size, bold=True, color=theme.C_TITLE)
-        cursor += title_h
-
-        if subtitle:
-            cursor += 0.20
-            tf = self._textbox(slide, geo.margin_x, cursor, geo.content_w * 0.9, sub_h + 0.06)
-            p = tf.paragraphs[0]
-            p.line_spacing = 1.0
-            self._run(p, subtitle, sub_size, color=theme.C_TEXT)
 
     def _slide_agenda(self, slide, data, index, total):
         geo = self.geo
@@ -848,7 +801,6 @@ class DeckBuilder:
         total = len(self.spec.slides)
         handlers = {
             "title": self._slide_title,
-            "section": self._slide_section,
             "agenda": self._slide_agenda,
             "bullets": self._slide_bullets,
             "two_column": self._slide_two_column,

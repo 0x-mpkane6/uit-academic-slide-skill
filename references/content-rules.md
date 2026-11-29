@@ -6,7 +6,7 @@ real failure in a real đồ án defence.
 
 ## 1. Slide budget
 
-| Talk length | Content slides | Total with cover/agenda/sections/thanks |
+| Talk length | Content slides | Total with cover/agenda/thanks |
 | --- | --- | --- |
 | 8–10 min | 8–10 | 12–13 |
 | 12–15 min (typical đồ án) | 11–13 | 15–17 |
@@ -62,7 +62,7 @@ make it a claim, you do not know what the slide is for — delete it.
 
 ## 5. Bullets
 
-- ≤ 6 bullets, ≤ 14 words each. 20pt Arial on 16:9 fits ~48 characters per line;
+- ≤ 6 bullets, ≤ 14 words each. 22pt Arial on 16:9 fits ~44 characters per line;
   beyond that a bullet becomes a paragraph and the slide reads like a document.
 - **Front-load the keyword.** `Độ trễ: 0,9 s từ telemetry đến giải thích` beats
   `Kết quả đo đạc cho thấy độ trễ trung bình của toàn bộ pipeline là 0,9 s`.
@@ -112,24 +112,23 @@ dataset, the same protocol. If you cannot find it in the report, do not type it.
 ```
 title                        — what, by whom, when
 agenda                       — 4 items, no more
-section 01 Đặt vấn đề
-bullets                      — the pain, with one real number
+bullets                      — Đặt vấn đề: the pain, with one real number
 bullets / quote              — why existing IDS is not enough
-section 02 Đề xuất
-figure                       — architecture
+figure                       — architecture (Đề xuất)
 bullets                      — the 3 decisions that matter
-section 03 Thực nghiệm
-table                        — datasets + baselines + protocol
+table                        — datasets + baselines + protocol (Thực nghiệm)
 table / image_full           — the result
 stats                        — the 2–3 numbers you want remembered
 image_full                   — demo / live evidence
-section 04 Kết luận
-two_column                   — hạn chế / hướng phát triển
+two_column                   — hạn chế / hướng phát triển (Kết luận)
 thanks                       — Q&A
 ```
 
+No standalone section-divider pages: the part name goes into the slide title
+and the content follows right below it.
+
 Lead with the problem, not with the agenda. If the talk is only 8 minutes, merge
-sections 01 and 02 and drop the demo.
+the problem and the proposal slides, and drop the demo.
 
 ## 9. Speaker notes
 

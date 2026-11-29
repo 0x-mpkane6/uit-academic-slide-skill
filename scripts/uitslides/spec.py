@@ -16,7 +16,6 @@ from . import theme
 
 SLIDE_TYPES = {
     "title",
-    "section",
     "agenda",
     "bullets",
     "two_column",
@@ -30,7 +29,6 @@ SLIDE_TYPES = {
 
 _REQUIRED = {
     "title": ("title",),
-    "section": ("title",),
     "agenda": ("title", "items"),
     "bullets": ("title",),
     "two_column": ("title",),
@@ -206,7 +204,6 @@ def dump_example() -> dict:
             {
                 "type": "title",
                 "title": "Tên đồ án của nhóm",
-                "subtitle": "Mô tả ngắn một dòng",
                 "course": "NT204 – Tên môn học",
                 "meta": ["TP. Hồ Chí Minh, năm 2026"],
             },

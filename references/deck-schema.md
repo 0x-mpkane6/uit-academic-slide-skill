@@ -51,7 +51,7 @@ Common to every type:
 
 | Key | Type | Meaning |
 | --- | --- | --- |
-| `type` | string | Required. One of the 11 types below. |
+| `type` | string | Required. One of the 10 types below. |
 | `header` | string | Short **English** section tag above the title (orange bold), e.g. `"Proposed Architecture"`. Falls back to the slide `title` when absent. Not drawn on the cover. |
 | `notes` | string | Speaker notes (Vietnamese is fine), written to the PowerPoint notes pane. |
 
@@ -60,7 +60,6 @@ Required fields per type (validated before anything is drawn):
 | Type | Required |
 | --- | --- |
 | `title` | `title` |
-| `section` | `title` |
 | `agenda` | `title`, `items` |
 | `bullets` | `title` |
 | `two_column` | `title` |
@@ -80,24 +79,17 @@ No page number, no header, no bottom bar.
 | Key | Meaning |
 | --- | --- |
 | `title` | Tên đồ án / đề tài. Black bold, 30pt (26 on 4:3), re-fitted down to fit. |
-| `subtitle` | One line under the title (optional). |
-| `course` | Rendered as-is under the subtitle (mã môn – tên môn); falls back to `meta.course`. |
+| `course` | Rendered as-is under the title (mã môn – tên môn); falls back to `meta.course`. |
 | `meta` | Array of trailing lines, e.g. `TP. Hồ Chí Minh, năm 2026`. |
 
 ```json
 {
   "type": "title",
   "title": "Tái hiện và mở rộng phương pháp phát hiện tấn công mạng trong môi trường IoT bằng học máy và mô hình ngôn ngữ lớn",
-  "subtitle": "Think Fast: phát hiện bất thường và suy luận ngôn ngữ trên thiết bị biên",
   "meta": ["TP. Hồ Chí Minh, năm 2026"],
   "notes": "Nhóm 5 – Lớp NT204.R11: Hùng, Long, Khang. GVHD: ThS. Đỗ Hoàng Hiển."
 }
 ```
-
-### `section`
-
-`number` (string, `"01"`), `title`, `subtitle`. Big blue number, blue bold
-title. Keep 3–5 per deck.
 
 ### `agenda`
 

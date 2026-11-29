@@ -69,7 +69,7 @@ python scripts/render_preview.py build/deck.pptx        # PNG per slide, then re
 `scripts/render_preview.py` uses PowerPoint COM on Windows (exact rendering) and
 falls back to LibreOffice elsewhere. `--pdf` also exports the deck as PDF.
 
-The shipped example is a real 10-slide deck:
+The shipped example is a real 9-slide deck:
 
 ```bash
 python scripts/build_deck.py examples/example_deck.json -o build/example.pptx --strict
@@ -88,7 +88,7 @@ Windows. Arial must be installed (it is on Windows and macOS); on Linux install
 python -m unittest discover -s tests -t .
 ```
 
-96 tests. The interesting ones are the negative tests in
+95 tests. The interesting ones are the negative tests in
 `tests/test_pipeline.py`: each mutates a known-good deck (Calibri run, black
 title, unbolded title, deleted page-number field, off-slide shape, crushed text
 box, tinted background) and asserts the auditor catches it. If those pass, the
