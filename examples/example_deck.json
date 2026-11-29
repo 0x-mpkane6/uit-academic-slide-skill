@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "aspect": "16:9",
+    "page_numbers": "n",
+    "course": "NT204 – Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập",
+    "school": {
+      "line1": "ĐẠI HỌC CÔNG NGHỆ THÔNG TIN",
+      "line2": "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM"
+    }
+  },
+  "slides": [
+    {
+      "type": "title",
+      "title": "Tái hiện và mở rộng phương pháp phát hiện tấn công mạng trong môi trường IoT bằng học máy và mô hình ngôn ngữ lớn",
+      "subtitle": "Think Fast: kết hợp phát hiện bất thường và suy luận ngôn ngữ trên thiết bị biên",
+      "meta": ["TP. Hồ Chí Minh, năm 2026"],
+      "notes": "Chào hội đồng, nhóm trình bày trong khoảng 12 phút."
+    },
+    {
+      "type": "agenda",
+      "header": "Outline",
+      "title": "Nội dung báo cáo",
+      "items": [
+        { "title": "Đặt vấn đề", "desc": "Giới hạn của IDS truyền thống trên thiết bị biên" },
+        { "title": "Kiến trúc đề xuất", "desc": "Pipeline IDS + LLM tại gateway" },
+        { "title": "Thực nghiệm", "desc": "Bộ dữ liệu IoTID20, 5 mô hình baseline" },
+        { "title": "Kết quả và thảo luận", "desc": "Độ chính xác, độ trễ, chi phí suy luận" },
+        { "title": "Kết luận", "desc": "Hạn chế và hướng phát triển" }
+      ]
+    },
+    {
+      "type": "section",
+      "header": "Background",
+      "number": "01",
+      "title": "Đặt vấn đề",
+      "subtitle": "Vì sao cần suy luận ngay tại gateway?"
+    },
+    {
+      "type": "bullets",
+      "header": "Background",
+      "title": "Giới hạn của IDS truyền thống",
+      "lead": "Các mô hình phát hiện xâm nhập hiện nay trả về nhãn, nhưng thiếu ngữ cảnh để người vận hành ra quyết định.",
+      "bullets": [
+        { "lead": "Chỉ có nhãn:", "text": "“DDoS”, “Port Scan” không giải thích nguyên nhân hay mức độ ưu tiên." },
+        { "lead": "Phụ thuộc cloud:", "text": "Đẩy toàn bộ luồng dữ liệu lên cloud làm tăng độ trễ và rò rỉ dữ liệu." },
+        { "lead": "Tải thủ công:", "text": "Mỗi cảnh báo cần chuyên gia đọc log, không mở rộng được." },
+        { "text": "Thiết bị biên có tài nguyên hạn chế, không thể chạy mô hình ngôn ngữ lớn trực tiếp." }
+      ],
+      "note": "Yêu cầu đặt ra: suy luận có ngữ cảnh, độ trễ thấp, chạy được trên gateway."
+    },
+    {
+      "type": "figure",
+      "header": "Proposed Architecture",
+      "title": "Kiến trúc tổng thể",
+      "image": "figures/architecture.png",
+      "caption": "Hình 1: Luồng telemetry từ thiết bị IoT đến gateway, IDS và LLM suy luận",
+      "side_bullets": [
+        { "lead": "Tầng thu thập:", "text": "gateway nhận telemetry theo cửa sổ trượt." },
+        { "lead": "Tầng phát hiện:", "text": "Random Forest, CNN-LSTM cho nhãn và xác suất." },
+        { "lead": "Tầng suy luận:", "text": "LLM sinh giải thích, khuyến nghị giảm thiểu." }
+      ]
+    },
+    {
+      "type": "table",
+      "header": "Experimental Results",
+      "title": "Kết quả trên tập kiểm thử IoTID20",
+      "columns": ["Mô hình", "F1-score", "Độ trễ suy luận (ms)"],
+      "rows": [
+        ["Random Forest", "0,982", "3,1"],
+        ["CNN-LSTM", "0,977", "18,6"],
+        ["LSTM", "0,963", "14,2"],
+        ["Decision Tree", "0,951", "1,4"],
+        ["KNN", "0,934", "6,8"]
+      ],
+      "align": "center",
+      "note": "Số liệu trung bình trên 3 lần chạy, cùng một tập test 20% dữ liệu."
+    },
+    {
+      "type": "stats",
+      "header": "Experimental Results",
+      "title": "Kết quả nổi bật",
+      "lead": "Pipeline đạt độ chính xác cao trong khi vẫn giữ độ trễ dưới một giây trên gateway.",
+      "items": [
+        { "value": "98,2%", "label": "F1-score", "desc": "Random Forest trên tập test" },
+        { "value": "0,9 s", "label": "Độ trễ đầu-cuối", "desc": "Từ telemetry đến giải thích" },
+        { "value": "12", "label": "Loại tấn công", "desc": "Được phân loại và giải thích" }
+      ]
+    },
+    {
+      "type": "two_column",
+      "header": "Limitations & Future Work",
+      "title": "Hạn chế và hướng phát triển",
+      "left": {
+        "heading": "Hạn chế",
+        "bullets": [
+          "Chưa thử nghiệm trên phần cứng gateway thật ở quy mô lớn.",
+          "Chất lượng giải thích phụ thuộc mô hình ngôn ngữ cục bộ.",
+          "Chưa xử lý được tấn công zero-day hoàn toàn mới."
+        ]
+      },
+      "right": {
+        "heading": "Hướng phát triển",
+        "bullets": [
+          "Lượng tử hoá mô hình để chạy trên ESP32-S3.",
+          "Bổ sung cơ chế học liên tục tại biên.",
+          "Đánh giá với bộ dữ liệu CIC-IoT 2023."
+        ]
+      }
+    },
+    {
+      "type": "quote",
+      "header": "Takeaway",
+      "text": "Điểm khác biệt không nằm ở mô hình phát hiện, mà ở khả năng biến một cảnh báo thành một quyết định có thể hành động được.",
+      "author": "Nhóm 5",
+      "source": "Báo cáo đồ án NT204"
+    },
+    {
+      "type": "thanks",
+      "header": "Q&A",
+      "title": "Xin cảm ơn Quý Thầy Cô",
+      "subtitle": "Nhóm sẵn sàng nhận câu hỏi và góp ý",
+      "contact": ["Nhóm 5 – Lớp NT204.R11", "Email: nhom5@uit.edu.vn"]
+    }
+  ]
+}

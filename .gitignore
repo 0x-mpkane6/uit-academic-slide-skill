@@ -1,0 +1,16 @@
+# build output: decks, PDFs, rendered previews, extracted sources
+build/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# editor / os
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
