@@ -161,6 +161,7 @@ SKILL.md                  this file
 assets/logos/             uit-logo.png (+ prepare_logos.py provenance)
 assets/background/        uit.webp — cover photo, crop-filled full-bleed
 examples/example_deck.json  9-slide reference deck, copy the shapes from here
+examples/example.pptx       that deck, pre-built — open it to see the target
 references/               style-spec, slide-patterns, deck-schema, content-rules
 scripts/                  build_deck, extract_source, audit_deck, render_preview
 scripts/uitslides/        theme, measure, ooxml, spec, builder, extract, audit
