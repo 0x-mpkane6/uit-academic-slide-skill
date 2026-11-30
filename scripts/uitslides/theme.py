@@ -160,8 +160,8 @@ def scaled(geo: Geometry, factor: float) -> Geometry:
 # --- Cover defaults (all overridable from meta.school / the title slide) -------
 
 # Neutral UIT defaults only: the skill carries no other institution's branding.
-DEFAULT_SCHOOL_LINE_1 = "ĐẠI HỌC CÔNG NGHỆ THÔNG TIN"
-DEFAULT_SCHOOL_LINE_2 = "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM"
+DEFAULT_SCHOOL_LINE_1 = "ĐẠI HỌC QUỐC GIA TP.HCM"
+DEFAULT_SCHOOL_LINE_2 = "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN"
 DEFAULT_THANKS_TITLE = "Xin cảm ơn Quý Thầy Cô và các bạn đã lắng nghe"
 
 # --- Cover layout (the background photo is configured in the spec) -------------

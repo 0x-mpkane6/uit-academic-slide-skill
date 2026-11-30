@@ -180,15 +180,19 @@ class ExampleDeckTest(unittest.TestCase):
         cover = "\n".join(s.text_frame.text for s in list(prs.slides)[0].shapes if s.has_text_frame)
         self.assertIn(self.spec.meta["course"], cover)
 
-    def test_no_parent_university_or_lab_branding(self):
+    def test_no_lab_or_faculty_branding(self):
+        # the cover lockup is UIT's official two-line one (ĐẠI HỌC QUỐC GIA
+        # TP.HCM / TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN); what must never appear
+        # is lab, faculty or third-party template branding
         prs = Presentation(str(self.out))
         text = "\n".join(
             shape.text_frame.text
             for slide in prs.slides for shape in slide.shapes if shape.has_text_frame
         ).lower()
-        self.assertNotIn("đại học quốc gia", text)
         self.assertNotIn("vnu", text)
         self.assertNotIn("insec", text)
+        self.assertNotIn("bộ môn", text)
+        self.assertNotIn("khoa mạng", text)
 
 
 class DriftIsCaughtTest(unittest.TestCase):

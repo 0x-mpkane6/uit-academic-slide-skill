@@ -112,9 +112,9 @@ class CoverDefaultTest(unittest.TestCase):
     def test_school_lines(self):
         # defaults are UIT's, but every one of these is overridable from the spec
         self.assertEqual(theme.DEFAULT_SCHOOL_LINE_1,
-                         "ĐẠI HỌC CÔNG NGHỆ THÔNG TIN")
+                         "ĐẠI HỌC QUỐC GIA TP.HCM")
         self.assertEqual(theme.DEFAULT_SCHOOL_LINE_2,
-                         "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM")
+                         "TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN")
 
     def test_bundled_logo_exists(self):
         self.assertTrue((ROOT / "assets" / "logos" / "uit-logo.png").is_file())

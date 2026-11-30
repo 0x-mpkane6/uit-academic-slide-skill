@@ -26,8 +26,8 @@ optional; omitted keys fall back to the defaults below.
 | `course` | string | `""` | White text on the dark bottom bar of every content slide (mã môn – tên môn), e.g. `NT204 – Hệ thống tìm kiếm, phát hiện và ngăn ngừa xâm nhập`. Also the cover's course line. |
 | `background` | path | `assets/background/uit.webp` | Cover photo, crop-filled full-bleed behind the frosted panel. |
 | `logos.uit` | path | `assets/logos/uit-logo.png` | The single logo drawn top-right on every content slide. |
-| `school.line1` | string | `ĐẠI HỌC CÔNG NGHỆ THÔNG TIN` | Bold school line on the cover. Override for another school. |
-| `school.line2` | string | `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM` | Regular line under line1. |
+| `school.line1` | string | `ĐẠI HỌC QUỐC GIA TP.HCM` | Bold line on the cover: the parent university. Override for another school. |
+| `school.line2` | string | `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN` | Regular line under line1: the school itself. |
 
 Cover identity fields can be declared once in `meta` and reused, or set per
 slide; the slide value wins. Nothing about the student, course or school is

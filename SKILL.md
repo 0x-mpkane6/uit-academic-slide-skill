@@ -144,7 +144,9 @@ optionally `pywin32` (PowerPoint rendering on Windows).
   môn) and the white page number.
 - This is an independent baseline, not a clone of any lab/corporate template. Do not
   copy a third-party template's master, backgrounds, or graphic assets into the repo.
-  The skill ships no lab, faculty or parent-university branding.
+  The cover carries UIT's official two-line lockup (`ĐẠI HỌC QUỐC GIA TP.HCM` /
+  `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN`) and nothing else — no lab, faculty or
+  department branding, both lines overridable from `meta.school`.
 - The logo draws one emblem from UIT's own public report template
   (`scripts/prepare_logos.py` documents the provenance). Swap it with
   `meta.logos.uit` if another school or faculty requires a different mark.

@@ -82,9 +82,9 @@ Inside the panel, centred, all **black** on the translucent white (no logo, no
 blue, nothing else):
 
 1. school line 1 — 22 bold (`meta.school.line1`, default
-   `ĐẠI HỌC CÔNG NGHỆ THÔNG TIN`)
+   `ĐẠI HỌC QUỐC GIA TP.HCM`)
 2. school line 2 — 16 regular (default
-   `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN – ĐHQG TP.HCM`)
+   `TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN`)
 3. report title — 30 bold (26 on 4:3), largest size that fits the canvas
 4. course — 16 bold (`meta.course`, mã môn – tên môn)
 5. meta lines — 13 (địa danh, năm), optional
