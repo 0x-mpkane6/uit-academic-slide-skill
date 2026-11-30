@@ -13,9 +13,16 @@ Skill sử dụng template học thuật, sử dụng nền trắng, toàn bộ 
 Có thể xem slide mẫu tại: [`examples/example.pptx`](examples/example.pptx)
 
 <p align="center">
-  <img src="docs/cover.jpg" alt="Bìa slide UIT" width="48%">
-  <img src="docs/content.jpg" alt="Slide nội dung" width="48%">
+  <img src="docs/cover.jpg" alt="Bìa slide: ĐẠI HỌC QUỐC GIA TP.HCM / TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN" width="100%">
 </p>
+
+*Bìa: **ĐẠI HỌC QUỐC GIA TP.HCM** / **TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN**, ảnh campus sau panel mờ.*
+
+<p align="center">
+  <img src="docs/content.jpg" alt="Slide nội dung: dàn ý 5 phần, tag Outline, logo góc phải, thanh tên môn và số trang" width="100%">
+</p>
+
+*Slide nội dung: tag tiếng Anh màu cam, gạch chân xanh, logo góc phải, thanh tên môn và số trang.*
 
 ## Cấu trúc repo
 
