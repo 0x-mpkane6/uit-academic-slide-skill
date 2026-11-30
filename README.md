@@ -1,6 +1,6 @@
 # uit-academic-slide-skill
 
-`uit-academic-slides` là một **AI Agent Skill** tạo slide thuyết trình từ file
+`uit-academic-slide-skill` là một **AI Agent Skill** tạo slide thuyết trình từ file
 báo cáo đồ án (`.pdf` hoặc `.docx`), giúp sinh viên UIT giảm thời gian làm slide sau khi đã có file báo cáo.
 
 Skill sử dụng template học thuật, sử dụng nền trắng, toàn bộ nội dung sử dụng font **Arial**, tiêu đề xanh đậm, có logo trường và được đánh số trang. Slide mặc định sử dụng size **16:9** và có thể đổi sang **4:3**.
